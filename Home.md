@@ -30,7 +30,7 @@ tesseract-ocr有2和3两个版本，不同版本训练方法稍有不同。
 
 2.Make Box Files。在orderNo.tif所在的目录下打开一个命令行，输入：
 
-    E:\Tesseract-ocr\tesseract.exe orderNo.tif orderNo batch.nochop makebox
+    E:\Tesseract-ocr\tesseract.exe orderNo.tif -psm 7 orderNo batch.nochop makebox
 
 来生成一个box文件，该文件记录了tesseract识别出来的每一个字和其位置坐标。
 
