@@ -38,7 +38,7 @@ tesseract-ocr有2和3两个版本，不同版本训练方法稍有不同。
 
 4.Run Tesseract for Training。输入命令：
 
-    E:\Tesseract-ocr\tesseract.exe orderNo.tif orderNo nobatch box.train
+    E:\Tesseract-ocr\tesseract.exe orderNo.tif orderNo -psm 7 nobatch box.train  (同样要加上-psm 7 来避免empty page错误）
 
 5.Compute the Character Set。输入命令：
 
