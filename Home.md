@@ -46,9 +46,9 @@ tesseract-ocr有2和3两个版本，不同版本训练方法稍有不同。
 
 6.新建文件“font_properties”。如果是3.01版本，那么需要在目录下新建一个名字为“font_properties”的文件，并且输入文本 :
 
-    orderNo 0 0 0 0 0
+    UnknownFont 0 0 0 0 0
 
-大致意思就是说orderNo这个语言的字体为普通字体。
+大致意思就是说orderNo这个语言的字体为普通字体。要看生成的 *.tr里面的font name，每个font要对应在font_properties里面的一行
 
 并执行命令：
 
