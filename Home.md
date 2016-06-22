@@ -26,41 +26,45 @@ tesseract-ocr有2和3两个版本，不同版本训练方法稍有不同。
 
 训练过程：
 
-1.通过合并10张如上图的图片合并为一张tiff格式的图片，如何合并呢？通过jTessBoxEditor的Merge Tiff 来完成，不过他的小缺点就是只能合并多张tiff格式的，如果你的图片是jpg的，需要先转换。生成后的tiff图片叫做orderNo.tif
+1.通过合并10张如上图的图片合并为一张tiff格式的图片，如何合并呢？通过jTessBoxEditor的Merge Tiff 来完成，不过他的小缺点就是只能合并多张tiff格式的，如果你的图片是jpg的，需要先转换。生成后的tiff图片叫做  eng.dkt.exp1.tif
 
 2.Make Box Files。在orderNo.tif所在的目录下打开一个命令行，输入：
 
-    E:\Tesseract-ocr\tesseract.exe xxx.tif xxx -psm 7 batch.nochop makebox
+    E:\Tesseract-ocr\tesseract.exe eng.dkt.exp1.tif eng.dkt.exp1 -psm 7 batch.nochop makebox
 
-来生成一个box(xxx.box)文件，该文件记录了tesseract识别出来的每一个字和其位置坐标。
+来生成一个eng.dkt.exp1.box文件，该文件记录了tesseract识别出来的每一个字和其位置坐标。
 
-3.使用jTessBoxEditor打开orderNo.tif文件，需要记住的是第2步生成的orderNo.box要和这个orderNo.tif文件同在一个目录下。逐个校正文字，后保存。
+3.使用jTessBoxEditor打开eng.dkt.exp1.tif文件，需要记住的是第2步生成的eng.dkt.exp1.box要和这个eng.dkt.exp1.tif文件同在一个目录下。逐个校正文字，后保存。
 
 4.Run Tesseract for Training。输入命令：
 
-    E:\Tesseract-ocr\tesseract.exe orderNo.tif orderNo -psm 7 nobatch box.train  (同样要加上-psm 7 来避免empty page错误）
+    E:\Tesseract-ocr\tesseract.exe eng.dkt.exp1.tif eng.dkt.exp1 -psm 7 nobatch box.train  (同样要加上-psm 7 来避免empty page错误）
 
 5.Compute the Character Set。输入命令：
 
-    E:\Tesseract-ocr\unicharset_extractor.exe orderNo.box
+    E:\Tesseract-ocr\unicharset_extractor.exe eng.dkt.exp1.box
 
 6.新建文件“font_properties”。如果是3.01版本，那么需要在目录下新建一个名字为“font_properties”的文件，并且输入文本 :
 
-    UnknownFont 0 0 0 0 0
+    dkt 0 0 0 0 0
 
-大致意思就是说orderNo这个语言的字体为普通字体。要看生成的 *.tr里面的font name，每个font要对应在font_properties里面的一行
+大致意思就是说dkt这个语言的字体为普通字体。要看生成的 *.tr里面的font name，每个font要对应在font_properties里面的一行
+
+要加一个shapeclustering:
+
+"c:\Program Files (x86)\Tesseract-OCR\shapeclustering.exe" -F font_properties -U unicharset eng.dkt.exp1.tr
 
 并执行命令：
 
-    E:\Tesseract-ocr\mftraining.exe -F font_properties -U unicharset orderNo.tr
+    E:\Tesseract-ocr\mftraining.exe -F font_properties -U unicharset eng.dkt.exp1.tr
 
 7.Clustering。输入命令：
 
-    E:\Tesseract-ocr\cntraining.exe orderNo.tr
+    E:\Tesseract-ocr\cntraining.exe eng.dkt.exp1.tr
 
-8.此时，在目录下应该生成若干个文件了，把unicharset, inttemp, normproto, pffmtable这四个文件加上前缀“orderNo.”。然后输入命令：
+8.此时，在目录下应该生成若干个文件了，把unicharset, inttemp, normproto, pffmtable这四个文件加上前缀“eng.”。然后输入命令：
 
-    E:\Tesseract-ocr\combine_tessdata.exe orderNo.
+    E:\Tesseract-ocr\combine_tessdata.exe eng.
 
 会显示一个结果如：
 
@@ -82,11 +86,11 @@ tesseract-ocr有2和3两个版本，不同版本训练方法稍有不同。
 
 必须确定的是第2、4、5、6行的数据不是-1，那么一个新的字典就算生成了。
 
-此时目录下“orderNo.traineddata”的文件拷贝到tesseract程序目录下的“tessdata”目录。
+此时目录下“eng.traineddata”的文件拷贝到tesseract程序目录下的“tessdata”目录。备份原来的eng.traineddata
 
 以后就可以使用该该字典来识别了，例如：
 
-    tesseract.exe test.jpg result –l orderNo
+    tesseract.exe test.jpg result –l eng
 
  
 
